@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="images/jpeg" href="images/Favicons.jpg">
+  <title>Absolute Cinema</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="KMDb.css">
+</head>
+
+<body>
+  <!--Navbar-->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand custom-logo" href="#">AB Cinema</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="movie.html">Movies</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="series.html">Series</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              More
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://www.iplt20.com/" target="_blank">IPL</a></li>
+              <li><a class="dropdown-item" href="https://in.bookmyshow.com/explore/events-lucknow" target="_blank">Live
+                  Events</a></li>
+              <li><a class="dropdown-item" href="upcoming.html">Upcoming</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="About_Us.html">About Us</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="return goToProfile()">Profile</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Login Required Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Login Required</h5>
+        </div>
+        <div class="modal-body">
+          Please login first to access this feature.
+        </div>
+        <div class="modal-footer">
+          <a href="login.html" class="btn btn-dark">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!--Carousel-->
+  <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+        aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+        aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+        aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="images/theodyssey.jpg" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>The Odyssey</h5>
+          <p>The Odyssey, is a mythic action epic shot across the world using brand new IMAX® film technology.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/SM.jpg" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Spider Man: Brand New Day</h5>
+          <p>A strange new pattern of crimes gives rise to one of the most powerful threats Spider-Man's ever faced.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/projecthailmary.jpg" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Project Hail Mary</h5>
+          <p>Science teacher Ryland Grace wakes up on a spaceship with no recollection of who he is or how he got there.
+          </p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+
+
+  <!--Card-->
+  <div class="card-group">
+    <div class="card">
+      <img src="images/Dark.jpg" class="card-img-top" alt="Dark Netflix">
+      <div class="card-body">
+        <h5 class="card-title">DARK</h5>
+        <p class="card-text">The story includes supernatural elements that tie back to the same town in 1986. "Dark"
+          represents the first German original series produced for Netflix.</p>
+
+        <p class="card-text"><strong>Duration:</strong> 3 Seasons</p>
+        <a href="booking.html" class="btn btn-dark" onclick="return handleBooking()">BOOK NOW</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/Moneyheist.jpg" class="card-img-top" alt="Money Heist">
+      <div class="card-body">
+        <h5 class="card-title">LA CASA DE PAPEL</h5>
+        <p class="card-text">When the national mint and a touring school group are held hostage by robbers, police
+          believe that the thieves have no way out. Little do they know that the thieves have a bigger plan in store.
+        </p>
+
+        <p class="card-text"><strong>Duration:</strong> 5 Seasons</p>
+        <a href="booking.html" class="btn btn-dark" onclick="return handleBooking()">BOOK NOW</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/AIB.jpg" class="card-img-top" alt="Alice in Borderland">
+      <div class="card-body">
+        <h5 class="card-title">ALICE IN BORDERLAND</h5>
+        <p class="card-text">An aimless gamer and his two friends find themselves in a parallel Tokyo, where they're
+          forced to compete in a series of sadistic games to survive.</p>
+
+        <p class="card-text"><strong>Duration:</strong> 3 Seasons</p>
+        <a href="booking.html" class="btn btn-dark" onclick="return handleBooking()">BOOK NOW</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/Oppenheimer.jpg" class="card-img-top" alt="Oppenheimer">
+      <div class="card-body">
+        <h5 class="card-title">OPPENHEIMER</h5>
+        <p class="card-text">A dramatization of the life story of J. Robert Oppenheimer, the physicist who had a large
+          hand in the development of the atomic bombs that brought an end to World War II.</p>
+
+        <p class="card-text"><strong>Duration:</strong> 3 hours</p>
+        <a href="booking.html" class="btn btn-dark" onclick="return handleBooking()">BOOK NOW</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/Shutterisland.jpg" class="card-img-top" alt="Shutter Island">
+      <div class="card-body">
+        <h5 class="card-title">SHUTTER ISLAND</h5>
+        <p class="card-text">Teddy Daniels and Chuck Aule, two US marshals, are sent to an asylum on a remote island in
+          order to investigate the disappearance of a patient, where Teddy uncovers a shocking truth about the place.
+        </p>
+
+        <p class="card-text"><strong>Duration:</strong> 2h 18m</p>
+        <a href="booking.html" class="btn btn-dark" onclick="return handleBooking()">BOOK NOW</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/Interstellar.jpg" class="card-img-top" alt="Interstellar">
+      <div class="card-body">
+        <h5 class="card-title">INTERSTELLAR</h5>
+        <p class="card-text">With humanity teetering on the brink of extinction, a group of astronauts travels through a
+          wormhole in search of another inhabitable planet.</p>
+
+        <p class="card-text"><strong>Duration:</strong> 2h 49m</p>
+        <a href="booking.html" class="btn btn-dark" onclick="return handleBooking()">BOOK NOW</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+  <script>
+    function goToProfile() {
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+        return false;
+      } else {
+        window.location.href = "index2.html"; // or profile modal page
+        return false;
+      }
+    }
+    
+    function handleBooking() {
+      // 1. Check login first
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+        return false;
+      }
+
+      // 2. Show age alert
+      let result = confirm("⚠️ This content is only for viewers above 18...");
+
+      return result; // true → continue, false → stop
+    }
+  </script>
+  <script>
+    let isLoggedIn = localStorage.getItem("loggedIn") === "true";
+  </script>
+  </script>
+</body>
+
+</html>

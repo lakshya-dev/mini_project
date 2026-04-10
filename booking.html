@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="images/jpeg" href="images/Favicons.jpg">
+    <title>Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="card p-4 shadow">
+            <h3>🎟️ Book Your Ticket</h3>
+
+            <!-- Movie Name -->
+            <p><strong>Show:</strong> <span id="movieName"></span></p>
+
+            <!-- Seat Selection -->
+            <div class="mb-3">
+                <label>Select Seats</label>
+                <input type="number" id="seats" class="form-control" min="1" max="10" value="1">
+            </div>
+
+            <!-- Price -->
+            <p><strong>Price per seat:</strong> ₹200</p>
+            <p><strong>Total:</strong> ₹<span id="total">200</span></p>
+
+            <!-- Payment Method -->
+            <div class="mb-3">
+                <label><strong>Select Payment Method</strong></label>
+                <select id="payment" class="form-control">
+                    <option value="">-- Select Payment --</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Debit/Credit Card</option>
+                    <option value="Cash">Cash at Theatre</option>
+                </select>
+            </div>
+
+            <!-- Button -->
+            <button class="btn btn-success" onclick="confirmBooking()">Confirm Booking</button>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+        let price = 200;
+
+        // Get movie name from URL
+        let params = new URLSearchParams(window.location.search);
+        let movie = params.get("movie");
+
+        document.getElementById("movieName").innerText = movie;
+
+        // Calculate price
+        document.getElementById("seats").addEventListener("input", function () {
+            let seats = this.value;
+            document.getElementById("total").innerText = seats * price;
+        });
+
+        function confirmBooking() {
+            let paymentMethod = document.getElementById("payment").value;
+
+            // Check payment selected
+            if (paymentMethod === "") {
+                alert("⚠️ Please select a payment method!");
+                return;
+            }
+
+            // Get seats & total
+            let seats = document.getElementById("seats").value;
+            let total = document.getElementById("total").innerText;
+
+            // Show confirmation
+            alert(
+                "🎉 Booking Confirmed!\n\n" +
+                "Movie: " + movie + "\n" +
+                "Seats: " + seats + "\n" +
+                "Total: ₹" + total + "\n" +
+                "Payment: " + paymentMethod
+            );
+
+            // Redirect
+            window.location.href = "index2.html";
+        }
+    </script>
+
+</body>
+
+</html>
